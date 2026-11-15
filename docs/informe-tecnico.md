@@ -4,7 +4,7 @@ Taller de Construcción de Software, Universidad Siglo 21. Trabajo Práctico Int
 
 - Grupo N.º: 5
 - Integrantes: Naim Corujo, Santiago Perez, Benjamín Armitano Carol, Demian Giaiprone, Manuela Marin, Paula Gimenez
-- Repositorio: https://github.com/naimcorujo2003/TP_Taller_Construccion_Software
+- Repositorio: <https://github.com/naimcorujo2003/TP_Taller_Construccion_Software>
 
 ## 1. Descripción de la solución
 
