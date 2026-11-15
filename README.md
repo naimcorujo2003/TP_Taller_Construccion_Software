@@ -7,15 +7,14 @@ Tres "caras" comparten una sola base de datos MySQL y un solo backend Spring Boo
 
 ## Integrantes
 
-| Integrante | Parte a cargo |
-|---|---|
-| Naim Corujo | Backend: Partes B y C |
-| Santiago Perez | Sitio público: Parte A |
-| Benjamín Armitano Carol | _completar_ |
-| Demian Giaiprone | _completar_ |
-| _completar_ | _completar_ |
+- Naim Corujo
+- Santiago Perez
+- Benjamín Armitano Carol
+- Demian Giaiprone
+- Manuela Marin
+- Paula Gimenez
 
-Grupo N.º: _completar_
+Grupo N.º: 5
 
 ## Estructura del repositorio
 
@@ -141,4 +140,4 @@ Yoga está llena (15/15) para probar la regla de cupo (RN1). La lista completa d
 
 - [`backend/README.md`](backend/README.md): endpoints (Anexo A), datos de prueba, estructura de paquetes y puntos clave para la defensa.
 - [`docs/informe-tecnico.md`](docs/informe-tecnico.md) y [`docs/bitacora-ia.md`](docs/bitacora-ia.md): borradores del informe y de la bitácora de IA (se completan y se entregan en PDF).
-- Informe técnico en PDF y bitácora de uso de IA: se entregan por el aula virtual como `TPI_SocioClub_GrupoN.pdf`.
+- Informe técnico en PDF y bitácora de uso de IA: se entregan por el aula virtual como `TPI_SocioClub_Grupo5.pdf`.

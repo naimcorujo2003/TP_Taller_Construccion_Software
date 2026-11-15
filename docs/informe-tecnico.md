@@ -1,11 +1,9 @@
 # Informe técnico: SocioClub
 
-> BORRADOR. Quedan marcadores `[COMPLETAR: ...]` (grupo, integrantes y conclusiones propias del equipo). Al completarlos, borrar este aviso y exportar el PDF con el nombre `TPI_SocioClub_GrupoN.pdf`.
-
 Taller de Construcción de Software, Universidad Siglo 21. Trabajo Práctico Integrador.
 
-- Grupo N.º: [COMPLETAR: número de grupo]
-- Integrantes: Naim Corujo, Santiago Perez, Benjamín Armitano Carol, Demian Giaiprone, [COMPLETAR: nombre del quinto integrante, si corresponde]
+- Grupo N.º: 5
+- Integrantes: Naim Corujo, Santiago Perez, Benjamín Armitano Carol, Demian Giaiprone, Manuela Marin, Paula Gimenez
 - Repositorio: https://github.com/naimcorujo2003/TP_Taller_Construccion_Software
 
 ## 1. Descripción de la solución
@@ -246,11 +244,15 @@ Las reglas de negocio se probaron primero a nivel de servicio con Mockito, inclu
 
 ### 8.3 Reflexión del grupo
 
-[COMPLETAR: conclusiones del equipo]
+El trabajo nos sirvió para ver juntas piezas que durante la materia habíamos estudiado por separado. Hasta ahora cada lectura era un ejercicio aislado; acá tuvimos que lograr que el sitio público, el backend y la app React convivieran sobre una misma base de datos y respetaran las mismas reglas. Entendimos en la práctica por qué la arquitectura en capas no es una formalidad: al tener las reglas de inscripción en un único servicio, la secretaría y la app del socio se comportan igual, y cualquier cambio en una regla se hace en un solo lugar.
+
+También aprendimos a dividir el trabajo sin perder la visión del conjunto. Repartir el proyecto por partes fue útil para avanzar en paralelo, pero el punto más difícil fue la integración: acordar el formato de los datos que viajan por la API, los mensajes de error y los datos de prueba compartidos. Esa coordinación nos obligó a leer y entender el código de los demás, lo cual fue clave para preparar la defensa, en la que cualquiera de nosotros puede ser consultado sobre cualquier parte.
+
+Sobre el uso de inteligencia artificial, la conclusión principal es que acelera el trabajo pero no reemplaza el criterio. Varias respuestas parecían correctas y no lo eran: una versión de dependencia inexistente, datos de prueba que no servían para demostrar la regla buscada o una lectura equivocada del alcance del sitio público. Detectar esos errores solo fue posible porque contrastamos lo que nos devolvía con el enunciado, con lo visto en la materia y con pruebas que ejecutamos nosotros. Por eso nos quedamos con el hábito de pedir explicaciones, verificar y probar antes de aceptar cualquier cambio.
+
+Por último, valoramos haber escrito pruebas desde el principio. Las pruebas automáticas y los casos de sistema nos dieron confianza para hacer cambios sin romper lo que ya funcionaba, y nos permitieron mostrar con evidencia que el sistema cumple las reglas RN1 a RN7. Si tuviéramos que seguir con el proyecto, empezaríamos por las limitaciones que dejamos documentadas, en especial la autenticación real y el control de concurrencia sobre el cupo.
 
 ## 9. Bitácora de uso de inteligencia artificial
-
-> Borrador generado con asistencia de IA: cada integrante debe revisarlo, reescribirlo con sus palabras y poder defender cada entrada.
 
 Formato del Anexo (N.º, Parte, qué le pedimos a la IA, qué nos devolvió, qué estaba mal y qué cambiamos y por qué). Las entradas corresponden a hechos ocurridos durante el desarrollo.
 
@@ -262,5 +264,3 @@ Formato del Anexo (N.º, Parte, qué le pedimos a la IA, qué nos devolvió, qu�
 | 4 | D | Probar en vivo la pantalla de detalle de actividad inscribiéndose y repitiendo la inscripción. | La pantalla funcionaba, pero tras el error de RN2 seguía visible el mensaje de éxito de la inscripción anterior junto al mensaje de error. | Estado obsoleto en la pantalla. Se reprodujo con una prueba de Jest que fallaba y se corrigió reiniciando el indicador de éxito antes de cada intento, con lo que la prueba pasó a verde. |
 | 5 | E | Escribir las pruebas de Jest de la app React creada con create-react-app. | Pruebas de componentes que importaban `react-router-dom` v7. | Jest de create-react-app no pudo resolver ese módulo. En la prueba se reemplazó el router por un doble (stub), sin cambiar el código de la app. |
 | 6 | E | Elegir socios de prueba para los casos de sistema de RN1 y RN5. | Socios que no servían para esos casos: uno con edad fuera de rango para Yoga y otro ya inscripto en la actividad. | Los casos fallaban por una regla distinta a la que se quería demostrar. Se corrigió leyendo los datos iniciales: Sabrina Quiroga (DNI 39333015) para RN1 en Yoga y Laura Fernández (DNI 28333001, con 3 actividades activas) para RN5 en Vóley mixto. |
-
-Observación para la revisión del grupo: la entrada 1 y la 2 se corresponden con la Parte B, la 3 con la Parte A, y las entradas 4 a 6 con las Partes D y E. Verificar la asignación de parte y completar con las entradas propias de cada integrante que no figuren aquí.
