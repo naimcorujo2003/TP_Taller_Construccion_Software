@@ -1,0 +1,316 @@
+{
+  "info": {
+    "name": "SocioClub - Demo presentación",
+    "description": "Requests en el orden de la presentación. Requiere la base recién iniciada (ids de data.sql): Mateo Gómez = socio 1, Tomás Acosta = 5, Laura Fernández = 9, Nicolás Peralta = 16, Sabrina Quiroga = 24; Fútbol infantil = actividad 1, Vóley mixto = 2, Yoga = 8.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "inscripcionId",
+      "value": "46"
+    }
+  ],
+  "item": [
+    {
+      "name": "DEMO (5 requests, en orden)",
+      "item": [
+        {
+          "name": "1. Ingreso: buscar socio por DNI (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/socios/dni/40111001"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 y es Mateo Gómez', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().nombre).to.eql('Mateo'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Inscribir a Mateo en Fútbol infantil (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"socioId\": 1,\n  \"actividadId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/inscripciones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 y estado ACTIVA\", function () { pm.response.to.have.status(201); pm.expect(pm.response.json().estado).to.eql(\"ACTIVA\"); });",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"inscripcionId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. RN2 - repetir la inscripción (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"socioId\": 1,\n  \"actividadId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/inscripciones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('409 con RN2', function () { pm.response.to.have.status(409); pm.expect(pm.response.json().regla).to.eql('RN2'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. RN1 - Yoga sin cupo, Sabrina (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"socioId\": 24,\n  \"actividadId\": 8\n}"
+            },
+            "url": "{{baseUrl}}/api/inscripciones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('409 con RN1', function () { pm.response.to.have.status(409); pm.expect(pm.response.json().regla).to.eql('RN1'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Baja lógica de la inscripción (200)",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/inscripciones/{{inscripcionId}}/baja"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 y estado BAJA', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().estado).to.eql('BAJA'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EXTRA (solo si preguntan)",
+      "item": [
+        {
+          "name": "E1. Listar actividades con su cupo (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/actividades"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 y 8 actividades', function () { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.have.length(8); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E2. RN3 - edad fuera de rango, Tomás (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"socioId\": 5,\n  \"actividadId\": 2\n}"
+            },
+            "url": "{{baseUrl}}/api/inscripciones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('409 con RN3', function () { pm.response.to.have.status(409); pm.expect(pm.response.json().regla).to.eql('RN3'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E3. RN4 - socio moroso, Nicolás (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"socioId\": 16,\n  \"actividadId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/inscripciones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('409 con RN4', function () { pm.response.to.have.status(409); pm.expect(pm.response.json().regla).to.eql('RN4'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E4. RN5 - máximo de 3 actividades, Laura (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"socioId\": 9,\n  \"actividadId\": 2\n}"
+            },
+            "url": "{{baseUrl}}/api/inscripciones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('409 con RN5', function () { pm.response.to.have.status(409); pm.expect(pm.response.json().regla).to.eql('RN5'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E5. Datos incompletos (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/api/inscripciones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400 con campos obligatorios', function () { pm.response.to.have.status(400); pm.expect(pm.response.json().campos).to.have.property('socioId'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E6. Mis actividades: inscripciones de Mateo (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/socios/1/inscripciones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 y devuelve una lista\", function () { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E7. Socio inexistente (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/socios/dni/99999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('404', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
